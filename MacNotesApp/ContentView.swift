@@ -23,6 +23,15 @@ struct ContentView: View {
             .navigationTitle("My Notes")
             .listStyle(.sidebar)
             .frame(minWidth: 200)
+            .toolbar {
+                Button{
+                    let newNote = Note(title: "Untitled", boday: "")
+                    notes.append(newNote)
+                    selectedNote = newNote
+                } label: {
+                    Image(systemName: "plus")
+                }
+            }
         } detail:
         {
             
