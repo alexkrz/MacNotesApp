@@ -8,7 +8,7 @@
 import SwiftUI
 import Foundation
 
-struct Note: Identifiable {
+struct Note: Identifiable, Hashable {
     let id = UUID()
     var title: String
     var boday: String

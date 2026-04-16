@@ -14,13 +14,19 @@ struct ContentView: View {
     @State private var selectedNote: Note?
     
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationSplitView{
+            List(selection: $selectedNote){
+                ForEach(notes){ note in
+                    Text(note.title)
+                }
+            }
+            .navigationTitle("My Notes")
+            .listStyle(.sidebar)
+            .frame(minWidth: 200)
+        } detail:
+        {
+            
         }
-        .padding()
     }
 }
 
