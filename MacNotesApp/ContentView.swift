@@ -34,8 +34,13 @@ struct ContentView: View {
             }
         } detail:
         {
-            
         }
+    }
+    private func binding(for note: Note) -> Binding<Note> {
+        guard let index = notes.firstIndex(where: {$0.id == note.id}) else {
+            fatalError("Note not found")
+        }
+        return $notes[index]
     }
 }
 
