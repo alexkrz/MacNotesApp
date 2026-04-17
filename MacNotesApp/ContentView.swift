@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var notes: [Note] = [
-        Note(title: "Welcome", boday: "Start writing notes here!")
+        Note(title: "Welcome", body: "Start writing notes here!")
     ]
     @State private var selectedNote: Note?
     
@@ -25,7 +25,7 @@ struct ContentView: View {
             .frame(minWidth: 200)
             .toolbar {
                 Button{
-                    let newNote = Note(title: "Untitled", boday: "")
+                    let newNote = Note(title: "Untitled", body: "")
                     notes.append(newNote)
                     selectedNote = newNote
                 } label: {
@@ -34,6 +34,12 @@ struct ContentView: View {
             }
         } detail:
         {
+            if let note = selectedNote {
+                NoteDetailView(note: binding(for: note))
+            } else {
+                Text("Select a note")
+                    .foregroundStyle(.secondary)
+            }
         }
     }
     private func binding(for note: Note) -> Binding<Note> {

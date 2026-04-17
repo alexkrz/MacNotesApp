@@ -11,5 +11,5 @@ import Foundation
 struct Note: Identifiable, Hashable {
     let id = UUID()
     var title: String
-    var boday: String
+    var body: String
 }
