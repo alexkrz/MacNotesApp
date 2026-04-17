@@ -18,6 +18,7 @@ struct ContentView: View {
             List(selection: $selectedNote){
                 ForEach(notes){ note in
                     Text(note.title)
+                        .tag(note)
                 }
             }
             .navigationTitle("My Notes")
